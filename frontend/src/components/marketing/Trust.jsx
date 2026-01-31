@@ -67,7 +67,7 @@ const Trust = () => {
             data-testid="trust-tagline"
             className="font-['Manrope'] text-xl md:text-2xl text-slate-900 font-medium"
           >
-            "{t.trust.tagline}"
+            &ldquo;{t.trust.tagline}&rdquo;
           </p>
         </div>
       </div>
