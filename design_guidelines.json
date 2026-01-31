@@ -1,0 +1,182 @@
+{
+  "brand_identity": {
+    "name": "Bozor Pro",
+    "archetype": "Trust & Growth",
+    "tone": "Professional, Calm, Financial-Grade, Trustworthy",
+    "mission": "Empower small business owners with a simple, reliable online store platform."
+  },
+  "typography": {
+    "font_family": {
+      "headings": "Manrope, sans-serif",
+      "body": "Inter, sans-serif"
+    },
+    "weights": {
+      "headings": "font-semibold",
+      "body": "font-normal"
+    },
+    "sizes": {
+      "h1": "text-4xl md:text-5xl lg:text-6xl tracking-tight",
+      "h2": "text-3xl md:text-4xl tracking-tight",
+      "h3": "text-2xl md:text-3xl",
+      "body": "text-base md:text-lg leading-relaxed",
+      "small": "text-sm text-muted-foreground"
+    }
+  },
+  "colors": {
+    "palette": {
+      "background": "#FFFFFF",
+      "foreground": "#1e293b",
+      "primary": "#334155",
+      "primary_foreground": "#FFFFFF",
+      "secondary": "#f1f5f9",
+      "secondary_foreground": "#0f172a",
+      "muted": "#f8fafc",
+      "muted_foreground": "#64748b",
+      "accent": "#e2e8f0",
+      "border": "#e2e8f0",
+      "input": "#e2e8f0",
+      "ring": "#94a3b8"
+    },
+    "usage": {
+      "background": "bg-white",
+      "text_main": "text-slate-800",
+      "text_muted": "text-slate-500",
+      "border_subtle": "border-slate-200",
+      "bg_subtle": "bg-slate-50",
+      "primary_button": "bg-slate-800 hover:bg-slate-700 text-white",
+      "secondary_button": "bg-slate-100 hover:bg-slate-200 text-slate-900"
+    },
+    "rules": [
+      "NO gradients",
+      "NO bright/neon colors",
+      "NO dark mode",
+      "Use pure white (#FFFFFF) for main backgrounds",
+      "Use very soft slate/blue tints (slate-50) for section differentiation"
+    ]
+  },
+  "layout": {
+    "container": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+    "section_spacing": "py-20 md:py-32",
+    "grid_gap": "gap-8 md:gap-12",
+    "border_radius": "rounded-lg",
+    "shadows": "shadow-sm hover:shadow-md transition-shadow duration-300"
+  },
+  "components": {
+    "buttons": {
+      "style": "rounded-md px-8 py-3 font-medium transition-all duration-200",
+      "primary": "bg-slate-900 text-white hover:bg-slate-800 shadow-sm",
+      "secondary": "bg-white border border-slate-200 text-slate-700 hover:bg-slate-50"
+    },
+    "cards": {
+      "style": "bg-white border border-slate-200 rounded-xl p-8 shadow-sm hover:shadow-md transition-all duration-300",
+      "feature_card": "flex flex-col items-start gap-4",
+      "pricing_card": "flex flex-col gap-6 p-8 border border-slate-200 rounded-2xl"
+    },
+    "inputs": {
+      "style": "h-12 px-4 rounded-md border border-slate-200 bg-white focus:ring-2 focus:ring-slate-200 focus:border-slate-400 transition-all outline-none"
+    }
+  },
+  "assets": {
+    "images": {
+      "hero_main": {
+        "url": "https://images.unsplash.com/photo-1753161618091-b4cf35b9aa99?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "alt": "Professional shop owner managing business on tablet",
+        "position": "Hero Section Right/Center"
+      },
+      "use_case_grocery": {
+        "url": "https://images.unsplash.com/photo-1740637275380-3d0f70d84600?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "alt": "Fresh produce market seller",
+        "position": "Use Cases Section"
+      },
+      "use_case_clothing": {
+        "url": "https://images.unsplash.com/photo-1735725197806-2857cb6e0b8d?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "alt": "Clothing store owner organizing stock",
+        "position": "Use Cases Section"
+      },
+      "trust_bg": {
+        "url": "https://images.unsplash.com/photo-1753161029194-1b95f4d65c56?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "alt": "Business owner working",
+        "position": "Trust Section Background (Low Opacity)"
+      }
+    },
+    "icons": {
+      "library": "lucide-react",
+      "style": "stroke-1.5 text-slate-700"
+    }
+  },
+  "page_structure": [
+    {
+      "section": "Header",
+      "components": ["Logo (Text: Bozor Pro)", "NavLinks", "LanguageSwitcher (UZ/RU)", "CTA (Register)"]
+    },
+    {
+      "section": "Hero",
+      "content": "Value Prop, Subheadline, Primary CTA, Hero Image",
+      "style": "bg-white"
+    },
+    {
+      "section": "Trust_Logos",
+      "content": "Simple grayscale logos of partner types or stats",
+      "style": "border-y border-slate-100 bg-slate-50/50"
+    },
+    {
+      "section": "How_It_Works",
+      "content": "5-Step Process (Register -> Add Products -> Share Link -> Get Orders -> Profit)",
+      "style": "bg-white"
+    },
+    {
+      "section": "Features",
+      "content": "Grid of benefits (Fast, Secure, Mobile-friendly, Analytics)",
+      "style": "bg-slate-50"
+    },
+    {
+      "section": "Use_Cases",
+      "content": "Tabs or Grid for different business types (Clothing, Auto, Grocery)",
+      "style": "bg-white"
+    },
+    {
+      "section": "Pricing",
+      "content": "Free vs Premium Cards",
+      "style": "bg-slate-50"
+    },
+    {
+      "section": "FAQ",
+      "content": "Accordion list of common questions",
+      "style": "bg-white"
+    },
+    {
+      "section": "Contact",
+      "content": "Contact Info (Telegram, WhatsApp, Email) + Simple Form",
+      "style": "bg-slate-900 text-white"
+    },
+    {
+      "section": "Footer",
+      "content": "Links, Copyright, Socials",
+      "style": "bg-slate-950 text-slate-400"
+    }
+  ],
+  "instructions_to_main_agent": [
+    "Use 'Manrope' for all headings and 'Inter' for body text.",
+    "Ensure all backgrounds are strictly White (#FFFFFF) or very light Slate (#F8FAFC).",
+    "Do NOT use gradients or bright colors. Stick to the Slate scale.",
+    "Implement the Language Switcher logic (mocked is fine, but UI must exist).",
+    "All CTAs must link to 'app.domain.com/register'.",
+    "Use 'lucide-react' for icons.",
+    "Ensure mobile responsiveness is perfect (stack columns on mobile).",
+    "Use 'sonner' for any toast notifications (e.g., on form submit).",
+    "Add 'data-testid' to all interactive elements."
+  ],
+  "universal_guidelines": {
+    "design": [
+      "Avoid 'AI slop' - no generic centered layouts without hierarchy.",
+      "Use generous padding (py-24) to create a premium feel.",
+      "Typography must be legible and high-contrast (Slate-900 on White).",
+      "Buttons should be pill-shaped or slightly rounded (rounded-md)."
+    ],
+    "tech": [
+      "Use functional React components.",
+      "Use Tailwind for all styling.",
+      "Keep the DOM clean and semantic."
+    ]
+  }
+}
