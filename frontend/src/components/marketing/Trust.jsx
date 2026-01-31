@@ -3,15 +3,19 @@ import { useLanguage } from '../../context/LanguageContext';
 import { translations } from '../../lib/translations';
 import { Shield, Lock, Server } from 'lucide-react';
 
+const TrustIcon = ({ index }) => {
+  const iconClass = "w-8 h-8";
+  switch (index) {
+    case 0: return <Shield className={iconClass} />;
+    case 1: return <Lock className={iconClass} />;
+    case 2: return <Server className={iconClass} />;
+    default: return null;
+  }
+};
+
 const Trust = () => {
   const { language } = useLanguage();
   const t = translations[language];
-
-  const icons = [
-    <Shield className="w-8 h-8" />,
-    <Lock className="w-8 h-8" />,
-    <Server className="w-8 h-8" />
-  ];
 
   return (
     <section
@@ -43,7 +47,7 @@ const Trust = () => {
             >
               {/* Icon */}
               <div className="w-16 h-16 mx-auto rounded-2xl bg-slate-100 flex items-center justify-center text-slate-700 group-hover:bg-slate-200 transition-colors duration-300">
-                {icons[index]}
+                <TrustIcon index={index} />
               </div>
 
               {/* Content */}

@@ -3,27 +3,26 @@ import { useLanguage } from '../../context/LanguageContext';
 import { translations } from '../../lib/translations';
 import { Shirt, ShoppingBasket, Car, Wrench } from 'lucide-react';
 
+const UseCaseIcon = ({ index }) => {
+  const iconClass = "w-8 h-8";
+  switch (index) {
+    case 0: return <Shirt className={iconClass} />;
+    case 1: return <ShoppingBasket className={iconClass} />;
+    case 2: return <Car className={iconClass} />;
+    case 3: return <Wrench className={iconClass} />;
+    default: return null;
+  }
+};
+
 const UseCases = () => {
   const { language } = useLanguage();
   const t = translations[language];
 
-  const caseData = [
-    {
-      icon: <Shirt className="w-8 h-8" />,
-      image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400&q=80"
-    },
-    {
-      icon: <ShoppingBasket className="w-8 h-8" />,
-      image: "https://images.unsplash.com/photo-1542838132-92c53300491e?w=400&q=80"
-    },
-    {
-      icon: <Car className="w-8 h-8" />,
-      image: "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=400&q=80"
-    },
-    {
-      icon: <Wrench className="w-8 h-8" />,
-      image: "https://images.unsplash.com/photo-1521791136064-7986c2920216?w=400&q=80"
-    }
+  const caseImages = [
+    "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400&q=80",
+    "https://images.unsplash.com/photo-1542838132-92c53300491e?w=400&q=80",
+    "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=400&q=80",
+    "https://images.unsplash.com/photo-1521791136064-7986c2920216?w=400&q=80"
   ];
 
   return (
@@ -57,7 +56,7 @@ const UseCases = () => {
               {/* Image */}
               <div className="relative h-48 overflow-hidden">
                 <img
-                  src={caseData[index].image}
+                  src={caseImages[index]}
                   alt={useCase.title}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
@@ -68,7 +67,7 @@ const UseCases = () => {
               <div className="p-6">
                 {/* Icon */}
                 <div className="w-14 h-14 rounded-xl bg-slate-100 flex items-center justify-center text-slate-700 -mt-12 relative z-10 shadow-md group-hover:bg-slate-200 transition-colors duration-300">
-                  {caseData[index].icon}
+                  <UseCaseIcon index={index} />
                 </div>
 
                 <h3 className="mt-4 font-['Manrope'] font-semibold text-lg text-slate-900">

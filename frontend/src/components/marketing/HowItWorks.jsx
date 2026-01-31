@@ -3,17 +3,21 @@ import { useLanguage } from '../../context/LanguageContext';
 import { translations } from '../../lib/translations';
 import { UserPlus, Store, Package, Share2, ShoppingBag } from 'lucide-react';
 
+const StepIcon = ({ index }) => {
+  const iconClass = "w-6 h-6";
+  switch (index) {
+    case 0: return <UserPlus className={iconClass} />;
+    case 1: return <Store className={iconClass} />;
+    case 2: return <Package className={iconClass} />;
+    case 3: return <Share2 className={iconClass} />;
+    case 4: return <ShoppingBag className={iconClass} />;
+    default: return null;
+  }
+};
+
 const HowItWorks = () => {
   const { language } = useLanguage();
   const t = translations[language];
-
-  const icons = [
-    <UserPlus className="w-6 h-6" />,
-    <Store className="w-6 h-6" />,
-    <Package className="w-6 h-6" />,
-    <Share2 className="w-6 h-6" />,
-    <ShoppingBag className="w-6 h-6" />
-  ];
 
   return (
     <section
@@ -49,7 +53,7 @@ const HowItWorks = () => {
               >
                 {/* Step Number & Icon */}
                 <div className="relative z-10 w-16 h-16 rounded-full bg-white border-2 border-slate-200 flex items-center justify-center text-slate-700 group-hover:border-slate-400 group-hover:shadow-md transition-all duration-300">
-                  {icons[index]}
+                  <StepIcon index={index} />
                 </div>
 
                 {/* Step Number Badge */}

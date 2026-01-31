@@ -3,18 +3,22 @@ import { useLanguage } from '../../context/LanguageContext';
 import { translations } from '../../lib/translations';
 import { Zap, Shield, Smartphone, BarChart3, Bell, ClipboardList } from 'lucide-react';
 
+const FeatureIcon = ({ index }) => {
+  const iconClass = "w-6 h-6";
+  switch (index) {
+    case 0: return <Zap className={iconClass} />;
+    case 1: return <Shield className={iconClass} />;
+    case 2: return <Smartphone className={iconClass} />;
+    case 3: return <BarChart3 className={iconClass} />;
+    case 4: return <Bell className={iconClass} />;
+    case 5: return <ClipboardList className={iconClass} />;
+    default: return null;
+  }
+};
+
 const Features = () => {
   const { language } = useLanguage();
   const t = translations[language];
-
-  const icons = [
-    <Zap className="w-6 h-6" />,
-    <Shield className="w-6 h-6" />,
-    <Smartphone className="w-6 h-6" />,
-    <BarChart3 className="w-6 h-6" />,
-    <Bell className="w-6 h-6" />,
-    <ClipboardList className="w-6 h-6" />
-  ];
 
   return (
     <section
@@ -46,7 +50,7 @@ const Features = () => {
             >
               {/* Icon */}
               <div className="w-12 h-12 rounded-lg bg-slate-100 flex items-center justify-center text-slate-700 group-hover:bg-slate-200 transition-colors duration-300">
-                {icons[index]}
+                <FeatureIcon index={index} />
               </div>
 
               {/* Content */}
