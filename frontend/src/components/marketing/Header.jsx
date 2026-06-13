@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useLanguage } from '../../context/LanguageContext';
 import { translations } from '../../lib/translations';
-import { Button } from '../ui/button';
+import { Button } from '../ui/Button';
 import { Menu, X } from 'lucide-react';
 
 const Header = () => {
@@ -65,9 +65,12 @@ const Header = () => {
                 key={link.id}
                 data-testid={`nav-${link.id}`}
                 onClick={() => scrollToSection(link.id)}
-                className="font-['Inter'] text-sm text-slate-600 hover:text-slate-900 transition-colors duration-200"
+                className="group relative font-['Inter'] text-sm text-slate-500 hover:text-slate-800 transition-colors duration-550 py-1"
               >
                 {link.label}
+                
+                {/* Centered animated underline */}
+                <span className="absolute bottom-0 left-1/2 w-0 h-0.5 bg-slate-900 transition-all duration-300 ease-out -translate-x-1/2 group-hover:w-full"></span>
               </button>
             ))}
           </nav>

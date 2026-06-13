@@ -11,6 +11,34 @@ const stepIcons = [
   ShoppingBag
 ];
 
+const stepStyles = [
+  {
+    color: "text-blue-500",
+    border: "border-blue-300",
+    hoverBg: "group-hover:bg-blue-50"
+  },
+  {
+    color: "text-violet-500",
+    border: "border-violet-300",
+    hoverBg: "group-hover:bg-violet-50"
+  },
+  {
+    color: "text-pink-500",
+    border: "border-pink-300",
+    hoverBg: "group-hover:bg-pink-50"
+  },
+  {
+    color: "text-amber-500",
+    border: "border-amber-300",
+    hoverBg: "group-hover:bg-amber-50"
+  },
+  {
+    color: "text-emerald-500",
+    border: "border-emerald-300",
+    hoverBg: "group-hover:bg-emerald-50"
+  }
+];
+
 const HowItWorks = () => {
   const { language } = useLanguage();
   const content = translations[language].howItWorks;
@@ -20,54 +48,89 @@ const HowItWorks = () => {
     <section
       id="how-it-works"
       data-testid="how-it-works-section"
-      className="py-20 md:py-32 bg-white"
+      className="py-20 md:py-20 bg-white"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-16">
+
+        {/* Title */}
+        <div className="text-center max-w-3xl mx-auto mb-20">
           <h2
             data-testid="how-it-works-title"
-            className="font-['Manrope'] font-bold text-3xl md:text-4xl text-slate-900 tracking-tight"
+            className="font-['Manrope'] font-bold text-3xl md:text-4xl lg:text-5xl text-slate-900 tracking-tight"
           >
             {content.title}
           </h2>
-          <p className="mt-4 font-['Inter'] text-lg text-slate-600">
+
+          <p className="mt-6 font-['Inter'] text-xl md:text-2xl text-slate-600">
             {content.subtitle}
           </p>
         </div>
 
-        <div className="relative">
-          <div className="hidden lg:block absolute top-16 left-[10%] right-[10%] h-0.5 bg-slate-200" />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-4">
+        <div className="relative">
+
+          {/* connecting line */}
+          <div className="hidden lg:block absolute top-20 left-[10%] right-[10%] h-0.5 bg-slate-200" />
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-4">
+
             {steps.map((step, idx) => {
               const IconComponent = stepIcons[idx];
+              const style = stepStyles[idx];
+
               return (
                 <div
                   key={idx}
                   data-testid={`step-${idx + 1}`}
-                  className="relative flex flex-col items-center text-center group"
+                  className="relative flex flex-col items-center text-center group transition-all duration-300"
                 >
-                  <div className="relative z-10 w-16 h-16 rounded-full bg-white border-2 border-slate-200 flex items-center justify-center text-slate-700 group-hover:border-slate-400 group-hover:shadow-md transition-all duration-300">
-                    <IconComponent className="w-6 h-6" />
+
+                  {/* Circle */}
+                  <div
+                    className={`
+                    relative z-10
+                    w-20 h-20
+                    rounded-full
+                    bg-white
+                    border-2
+                    ${style.border}
+                    flex items-center justify-center
+                    ${style.color}
+                    ${style.hoverBg}
+                    transition-all duration-300
+                    group-hover:shadow-xl
+                    group-hover:-translate-y-3
+                    group-hover:scale-110
+                  `}
+                  >
+                    <IconComponent className="w-7 h-7 transition-transform duration-300 group-hover:scale-125" />
                   </div>
 
-                  <div className="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-slate-900 text-white text-xs font-['Manrope'] font-bold flex items-center justify-center z-20">
+
+                  {/* Number */}
+                  <div className="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-slate-900 text-white text-xs font-['Manrope'] font-bold flex items-center justify-center z-20 shadow-sm">
                     {idx + 1}
                   </div>
 
-                  <div className="mt-6">
+
+                  {/* Text */}
+                  <div className="mt-7 transition-all duration-300 group-hover:-translate-y-1">
                     <h3 className="font-['Manrope'] font-semibold text-lg text-slate-900">
                       {step.title}
                     </h3>
-                    <p className="mt-2 font-['Inter'] text-sm text-slate-600 max-w-[200px] mx-auto">
+
+                    <p className="mt-2 font-['Inter'] text-sm text-slate-600 max-w-[210px] mx-auto">
                       {step.description}
                     </p>
                   </div>
+
                 </div>
               );
             })}
+
           </div>
         </div>
+
       </div>
     </section>
   );

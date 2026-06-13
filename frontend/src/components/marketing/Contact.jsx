@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useLanguage } from '../../context/LanguageContext';
 import { translations } from '../../lib/translations';
-import { Button } from '../ui/button';
+import { Button } from '../ui/Button';
 import { Input } from '../ui/input';
 import { Textarea } from '../ui/textarea';
 import { toast } from 'sonner';
@@ -12,7 +12,7 @@ const Contact = () => {
   const t = translations[language];
   const [formData, setFormData] = useState({
     name: '',
-    email: '',
+    phone: '',
     message: ''
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -25,7 +25,7 @@ const Contact = () => {
     await new Promise(resolve => setTimeout(resolve, 1000));
 
     toast.success(t.contact.form.success);
-    setFormData({ name: '', email: '', message: '' });
+    setFormData({ name: '', phone: '', message: '' });
     setIsSubmitting(false);
   };
 
@@ -110,15 +110,16 @@ const Contact = () => {
                 />
               </div>
 
+              {/* PHONE INPUT (REPLACED EMAIL) */}
               <div>
                 <label className="font-['Inter'] text-sm text-slate-300 mb-2 block">
-                  {t.contact.form.email}
+                  {t.contact.form.phone}
                 </label>
                 <Input
-                  data-testid="contact-email-input"
-                  type="email"
-                  value={formData.email}
-                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  data-testid="contact-phone-input"
+                  type="tel"
+                  value={formData.phone}
+                  onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                   required
                   className="h-12 bg-slate-700/50 border-slate-600 text-white placeholder:text-slate-500 focus:border-slate-500 focus:ring-slate-500"
                 />

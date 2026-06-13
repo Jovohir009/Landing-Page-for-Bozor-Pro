@@ -1,3 +1,5 @@
+import StorefrontPreview from "./components/marketing/StorefrontPreview";
+import { AnalyticsSection } from "./components/marketing/AnalyticsSection";
 import React from "react";
 import "@/App.css";
 import { LanguageProvider } from "./context/LanguageContext";
@@ -22,7 +24,12 @@ function App() {
           <Hero />
           <HowItWorks />
           <Features />
+          <AnalyticsSection />
           <UseCases />
+
+          {/* NEW SECTION */}
+          <StorefrontPreview />
+
           <Pricing />
           <Trust />
           <FAQ />
