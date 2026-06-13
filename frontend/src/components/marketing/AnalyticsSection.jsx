@@ -118,7 +118,7 @@ export function AnalyticsSection() {
       <div className="max-w-[1600px] mx-auto px-4 md:px-6">
         {/* Header */}
         <div className="grid grid-cols-1 md:grid-cols-3 items-end mb-12 gap-6">
-          <div class="md:col-span-2 max-w-2xl md:ml-8">
+          <div className="md:col-span-2 max-w-2xl md:ml-8">
             <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl md:text-5xl mb-4 bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/70">
               {t(translations, language, "analytics.title")}
             </h2>

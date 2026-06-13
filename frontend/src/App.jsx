@@ -1,6 +1,5 @@
 import StorefrontPreview from "./components/marketing/StorefrontPreview";
-import { AnalyticsSection } from "./components/marketing/AnalyticsSection";
-import React from "react";
+import React, { Suspense, lazy } from "react";
 import "@/App.css";
 import { LanguageProvider } from "./context/LanguageContext";
 import { Toaster } from "./components/ui/sonner";
@@ -15,6 +14,12 @@ import FAQ from "./components/marketing/FAQ";
 import Contact from "./components/marketing/Contact";
 import Footer from "./components/marketing/Footer";
 
+const AnalyticsSection = lazy(() =>
+  import("./components/marketing/AnalyticsSection").then((module) => ({
+    default: module.AnalyticsSection,
+  })),
+);
+
 function App() {
   return (
     <LanguageProvider>
@@ -24,7 +29,9 @@ function App() {
           <Hero />
           <HowItWorks />
           <Features />
-          <AnalyticsSection />
+          <Suspense fallback={null}>
+            <AnalyticsSection />
+          </Suspense>
           <UseCases />
 
           {/* NEW SECTION */}

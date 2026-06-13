@@ -91,9 +91,9 @@ export default function StorefrontPreview() {
                 {/* Notch */}
                 <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-6 bg-slate-900 rounded-b-3xl z-30" />
 
-                <div class="flex-1 overflow-y-auto bg-slate-50 no-scrollbar pt-1 sm:pt-6 pb-20 relative">
+                <div className="flex-1 overflow-y-auto bg-slate-50 no-scrollbar pt-1 sm:pt-6 pb-20 relative">
                   {/* Header — no sticky */}
-                  <header class="px-5 pt-2 pb-2 sm:pt-4 sm:pb-4 bg-slate-50 border-b border-slate-300 flex items-center justify-between">
+                  <header className="px-5 pt-2 pb-2 sm:pt-4 sm:pb-4 bg-slate-50 border-b border-slate-300 flex items-center justify-between">
                     <div className="flex items-center gap-3">
                       <Menu className="h-5 w-5 text-slate-700" />
                       <h1 className="font-semibold text-slate-900 text-xs md:text-sm tracking-tight">
@@ -129,7 +129,7 @@ export default function StorefrontPreview() {
                   </header>
 
                   {/* Banner */}
-                  <div class="px-4 pt-0 pb-4 sm:py-4">
+                  <div className="px-4 pt-0 pb-4 sm:py-4">
                     <div className="w-full h-32 rounded-2xl overflow-hidden relative">
                       {/* Image */}
                       <img
